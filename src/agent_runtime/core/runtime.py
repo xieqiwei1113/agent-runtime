@@ -41,7 +41,8 @@ class AgentRuntime:
             state.record("plan_completed", result=plan)
             state.status = TaskStatus.COMPLETED
             state.record("task_completed")
-        except Exception as exc:
+        # Convert failures from user-provided planners and tools into task state.
+        except Exception as exc:  # noqa: BLE001
             state.status = TaskStatus.FAILED
             state.error = str(exc)
             state.record("task_failed", error=state.error)
@@ -66,7 +67,8 @@ class AgentRuntime:
                 action.status = "completed"
                 state.variables[action.name] = output
                 state.record("action_completed", action=action.name, action_index=index)
-            except Exception as exc:
+            # Preserve a failed action checkpoint for any executor exception.
+            except Exception as exc:  # noqa: BLE001
                 action.status = "failed"
                 action.error = str(exc)
                 state.error = action.error
