@@ -1,5 +1,6 @@
 from agent_runtime import Action, AgentRuntime, Task
 
+
 def planner(_state):
     return [Action(name="collect_information", output="meeting notes"), Action(name="generate_summary", output="three key points"), Action(name="generate_report", output="final report")]
 

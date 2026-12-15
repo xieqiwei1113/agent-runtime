@@ -2,7 +2,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-
 ToolHandler = Callable[[dict[str, Any]], Any]
 
 

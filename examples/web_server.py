@@ -1,9 +1,8 @@
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from agent_runtime import AgentRuntime, RulePlanner, Task, Tool, ToolRegistry
-
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
